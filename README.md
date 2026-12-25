@@ -47,3 +47,5 @@ npm test
 ## Hosting
 
 Run one instance on a server with a persistent disk: `DATA_DIR` holds the database, the uploaded documents and the link secret. Back it up. Serverless hosting without a disk will lose orders.
+
+Installation on a server, updates and backups: see [deploy/README.md](deploy/README.md).

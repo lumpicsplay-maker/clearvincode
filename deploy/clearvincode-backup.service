@@ -1,0 +1,9 @@
+[Unit]
+Description=Back up ClearVINCode orders and documents
+
+[Service]
+Type=oneshot
+# Same user as the site: a root process could leave database files the site cannot open.
+User=clearvincode
+UMask=0077
+ExecStart=/usr/bin/node /opt/clearvincode/current/deploy/backup.mjs /var/lib/clearvincode/data /var/backups/clearvincode

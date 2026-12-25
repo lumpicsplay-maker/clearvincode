@@ -1,0 +1,22 @@
+[Unit]
+Description=ClearVINCode website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=clearvincode
+WorkingDirectory=/opt/clearvincode/current
+EnvironmentFile=/etc/clearvincode.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/clearvincode /opt/clearvincode/releases
+
+[Install]
+WantedBy=multi-user.target
